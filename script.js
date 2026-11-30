@@ -42,8 +42,17 @@ songAudio.addEventListener('timeupdate', () => { if (songAudio.duration) trackPr
 songAudio.addEventListener('ended', () => { trackProgress.style.width = '0'; });
 
 const note = document.querySelector('#answerNote');
-document.querySelector('#yesButton').addEventListener('click', () => { note.textContent = 'That makes me really happy. Thank you for choosing this with me. ♡'; });
-document.querySelector('#thinkButton').addEventListener('click', () => { note.textContent = 'Of course. Take all the time you need — I’m glad you’re here. ♡'; });
+const whatsappLink = document.querySelector('#whatsappLink');
+const answerPrivacy = document.querySelector('#answerPrivacy');
+function offerWhatsAppResponse(answer, acknowledgement) {
+  note.textContent = acknowledgement;
+  const message = `Hi Noah, I visited your page for me. My answer is: ${answer}`;
+  whatsappLink.href = `https://wa.me/263716942118?text=${encodeURIComponent(message)}`;
+  whatsappLink.hidden = false;
+  answerPrivacy.hidden = false;
+}
+document.querySelector('#yesButton').addEventListener('click', () => offerWhatsAppResponse('Yes, I’d like that.', 'That makes me really happy. Thank you for choosing this with me. ♡'));
+document.querySelector('#thinkButton').addEventListener('click', () => offerWhatsAppResponse('I need a little time.', 'Of course. Take all the time you need — I’m glad you’re here. ♡'));
 
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
